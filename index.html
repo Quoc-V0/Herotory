@@ -1,0 +1,1498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Veterans Benefits Navigator - Your Guide to Earned Benefits</title>
+    <style>
+        /* Design System Variables */
+        :root {
+            --color-white: rgba(255, 255, 255, 1);
+            --color-black: rgba(0, 0, 0, 1);
+            --color-cream-50: rgba(252, 252, 249, 1);
+            --color-cream-100: rgba(255, 255, 253, 1);
+            --color-gray-200: rgba(245, 245, 245, 1);
+            --color-gray-300: rgba(167, 169, 169, 1);
+            --color-gray-400: rgba(119, 124, 124, 1);
+            --color-slate-500: rgba(98, 108, 113, 1);
+            --color-brown-600: rgba(94, 82, 64, 1);
+            --color-charcoal-700: rgba(31, 33, 33, 1);
+            --color-charcoal-800: rgba(38, 40, 40, 1);
+            --color-slate-900: rgba(19, 52, 59, 1);
+            --color-teal-300: rgba(50, 184, 198, 1);
+            --color-teal-400: rgba(45, 166, 178, 1);
+            --color-teal-500: rgba(33, 128, 141, 1);
+            --color-teal-600: rgba(29, 116, 128, 1);
+            --color-teal-700: rgba(26, 104, 115, 1);
+            --color-red-400: rgba(255, 84, 89, 1);
+            --color-red-500: rgba(192, 21, 47, 1);
+            --color-orange-400: rgba(230, 129, 97, 1);
+            --color-orange-500: rgba(168, 75, 47, 1);
+            
+            /* Patriotic theme colors */
+            --color-patriot-red: #D32F2F;
+            --color-patriot-blue: #1976D2;
+            --color-patriot-dark-blue: #0D47A1;
+            --color-patriot-light-blue: #42A5F5;
+            
+            --color-background: var(--color-cream-50);
+            --color-surface: var(--color-white);
+            --color-text: var(--color-slate-900);
+            --color-text-secondary: var(--color-slate-500);
+            --color-primary: var(--color-patriot-blue);
+            --color-primary-hover: var(--color-patriot-dark-blue);
+            --color-accent: var(--color-patriot-red);
+            --color-accent-hover: #B71C1C;
+            --color-border: rgba(94, 82, 64, 0.2);
+            --color-card-border: rgba(94, 82, 64, 0.12);
+            
+            --font-family-base: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            --font-size-base: 16px;
+            --font-size-sm: 14px;
+            --font-size-lg: 18px;
+            --font-size-xl: 24px;
+            --font-size-2xl: 32px;
+            --font-size-3xl: 40px;
+            
+            --space-8: 8px;
+            --space-12: 12px;
+            --space-16: 16px;
+            --space-24: 24px;
+            --space-32: 32px;
+            --space-48: 48px;
+            --space-64: 64px;
+            
+            --radius-base: 8px;
+            --radius-lg: 12px;
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.1);
+            --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --color-background: var(--color-charcoal-700);
+                --color-surface: var(--color-charcoal-800);
+                --color-text: var(--color-gray-200);
+                --color-text-secondary: rgba(167, 169, 169, 0.7);
+                --color-border: rgba(119, 124, 124, 0.3);
+                --color-card-border: rgba(119, 124, 124, 0.2);
+            }
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            font-family: var(--font-family-base);
+            font-size: var(--font-size-base);
+            line-height: 1.6;
+            color: var(--color-text);
+            background-color: var(--color-background);
+            -webkit-font-smoothing: antialiased;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 var(--space-24);
+        }
+        
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, var(--color-patriot-red) 0%, var(--color-patriot-blue) 100%);
+            color: white;
+            padding: var(--space-16) 0;
+            box-shadow: var(--shadow-md);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: var(--space-16);
+        }
+        
+        .header-title {
+            font-size: var(--font-size-xl);
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: var(--space-12);
+        }
+        
+        .header-icon {
+            font-size: 32px;
+        }
+        
+        .nav-buttons {
+            display: flex;
+            gap: var(--space-12);
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: var(--space-12) var(--space-24);
+            border-radius: var(--radius-base);
+            font-size: var(--font-size-base);
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+        
+        .btn-primary {
+            background: var(--color-patriot-red);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: var(--color-accent-hover);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .btn-secondary {
+            background: white;
+            color: var(--color-patriot-blue);
+        }
+        
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.9);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+        
+        .btn-outline:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .btn-large {
+            padding: var(--space-16) var(--space-32);
+            font-size: var(--font-size-lg);
+        }
+        
+        .btn-crisis {
+            background: var(--color-patriot-red);
+            color: white;
+            font-weight: 700;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--color-patriot-blue) 0%, var(--color-patriot-dark-blue) 100%);
+            color: white;
+            padding: var(--space-64) 0;
+            text-align: center;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .hero-icon {
+            font-size: 80px;
+            margin-bottom: var(--space-24);
+        }
+        
+        .hero-title {
+            font-size: var(--font-size-3xl);
+            font-weight: 700;
+            margin-bottom: var(--space-16);
+            line-height: 1.2;
+        }
+        
+        .hero-subtitle {
+            font-size: var(--font-size-xl);
+            margin-bottom: var(--space-32);
+            opacity: 0.95;
+        }
+        
+        .hero-actions {
+            display: flex;
+            gap: var(--space-16);
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        /* Stats Section */
+        .stats-section {
+            background: var(--color-surface);
+            padding: var(--space-48) 0;
+            border-bottom: 1px solid var(--color-border);
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: var(--space-32);
+            text-align: center;
+        }
+        
+        .stat-item {
+            padding: var(--space-24);
+        }
+        
+        .stat-number {
+            font-size: var(--font-size-3xl);
+            font-weight: 700;
+            color: var(--color-patriot-blue);
+            margin-bottom: var(--space-8);
+        }
+        
+        .stat-label {
+            font-size: var(--font-size-base);
+            color: var(--color-text-secondary);
+        }
+        
+        /* Section */
+        .section {
+            padding: var(--space-64) 0;
+        }
+        
+        .section-hidden {
+            display: none;
+        }
+        
+        .section-title {
+            font-size: var(--font-size-2xl);
+            font-weight: 700;
+            margin-bottom: var(--space-32);
+            text-align: center;
+            color: var(--color-text);
+        }
+        
+        /* Questionnaire */
+        .questionnaire-container {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .progress-bar {
+            background: var(--color-border);
+            height: 8px;
+            border-radius: 4px;
+            margin-bottom: var(--space-32);
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            background: linear-gradient(90deg, var(--color-patriot-blue), var(--color-patriot-red));
+            height: 100%;
+            transition: width 0.3s ease;
+        }
+        
+        .progress-text {
+            text-align: center;
+            margin-bottom: var(--space-16);
+            font-weight: 600;
+            color: var(--color-text-secondary);
+        }
+        
+        .question-card {
+            background: var(--color-surface);
+            border: 1px solid var(--color-card-border);
+            border-radius: var(--radius-lg);
+            padding: var(--space-32);
+            box-shadow: var(--shadow-md);
+            margin-bottom: var(--space-24);
+        }
+        
+        .question-title {
+            font-size: var(--font-size-xl);
+            font-weight: 600;
+            margin-bottom: var(--space-24);
+            color: var(--color-text);
+        }
+        
+        .form-group {
+            margin-bottom: var(--space-24);
+        }
+        
+        .form-label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: var(--space-8);
+            color: var(--color-text);
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: var(--space-12);
+            border: 2px solid var(--color-border);
+            border-radius: var(--radius-base);
+            font-size: var(--font-size-base);
+            font-family: var(--font-family-base);
+            background: var(--color-surface);
+            color: var(--color-text);
+            transition: border-color 0.3s ease;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--color-patriot-blue);
+        }
+        
+        .checkbox-group {
+            display: grid;
+            gap: var(--space-12);
+        }
+        
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: var(--space-8);
+        }
+        
+        .checkbox-item input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+        
+        .radio-group {
+            display: grid;
+            gap: var(--space-12);
+        }
+        
+        .radio-item {
+            display: flex;
+            align-items: center;
+            gap: var(--space-8);
+        }
+        
+        .radio-item input[type="radio"] {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+        
+        .question-nav {
+            display: flex;
+            justify-content: space-between;
+            gap: var(--space-16);
+            margin-top: var(--space-32);
+        }
+        
+        /* Benefits Cards */
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: var(--space-24);
+            margin-top: var(--space-32);
+        }
+        
+        .benefit-card {
+            background: var(--color-surface);
+            border: 2px solid var(--color-card-border);
+            border-radius: var(--radius-lg);
+            padding: var(--space-24);
+            box-shadow: var(--shadow-sm);
+            transition: all 0.3s ease;
+        }
+        
+        .benefit-card:hover {
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-4px);
+            border-color: var(--color-patriot-blue);
+        }
+        
+        .benefit-header {
+            margin-bottom: var(--space-16);
+        }
+        
+        .benefit-category {
+            display: inline-block;
+            background: var(--color-patriot-blue);
+            color: white;
+            padding: var(--space-8) var(--space-12);
+            border-radius: var(--radius-base);
+            font-size: var(--font-size-sm);
+            font-weight: 600;
+            margin-bottom: var(--space-12);
+        }
+        
+        .benefit-name {
+            font-size: var(--font-size-xl);
+            font-weight: 700;
+            margin-bottom: var(--space-8);
+            color: var(--color-text);
+        }
+        
+        .benefit-description {
+            color: var(--color-text-secondary);
+            margin-bottom: var(--space-16);
+            line-height: 1.6;
+        }
+        
+        .benefit-details {
+            margin-top: var(--space-16);
+        }
+        
+        .benefit-section {
+            margin-bottom: var(--space-16);
+        }
+        
+        .benefit-section-title {
+            font-weight: 700;
+            margin-bottom: var(--space-8);
+            color: var(--color-text);
+        }
+        
+        .benefit-list {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .benefit-list li {
+            padding-left: var(--space-24);
+            margin-bottom: var(--space-8);
+            position: relative;
+        }
+        
+        .benefit-list li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--color-patriot-blue);
+            font-weight: 700;
+        }
+        
+        .benefit-actions {
+            display: flex;
+            gap: var(--space-12);
+            margin-top: var(--space-16);
+        }
+        
+        .relevance-badge {
+            display: inline-block;
+            background: var(--color-patriot-red);
+            color: white;
+            padding: var(--space-8) var(--space-12);
+            border-radius: var(--radius-base);
+            font-size: var(--font-size-sm);
+            font-weight: 600;
+            margin-bottom: var(--space-12);
+        }
+        
+        /* Crisis Resources */
+        .crisis-section {
+            background: linear-gradient(135deg, var(--color-patriot-red) 0%, #B71C1C 100%);
+            color: white;
+            padding: var(--space-48) 0;
+        }
+        
+        .crisis-card {
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: var(--radius-lg);
+            padding: var(--space-24);
+            margin-bottom: var(--space-24);
+            backdrop-filter: blur(10px);
+        }
+        
+        .crisis-title {
+            font-size: var(--font-size-xl);
+            font-weight: 700;
+            margin-bottom: var(--space-16);
+        }
+        
+        .crisis-number {
+            font-size: var(--font-size-2xl);
+            font-weight: 700;
+            margin: var(--space-16) 0;
+        }
+        
+        .crisis-description {
+            font-size: var(--font-size-base);
+            opacity: 0.95;
+        }
+        
+        /* Search and Filter */
+        .search-filter-section {
+            background: var(--color-surface);
+            border: 1px solid var(--color-card-border);
+            border-radius: var(--radius-lg);
+            padding: var(--space-24);
+            margin-bottom: var(--space-32);
+        }
+        
+        .search-bar {
+            display: flex;
+            gap: var(--space-12);
+            margin-bottom: var(--space-16);
+        }
+        
+        .search-input {
+            flex: 1;
+        }
+        
+        .filter-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-8);
+        }
+        
+        .filter-btn {
+            padding: var(--space-8) var(--space-16);
+            border: 2px solid var(--color-border);
+            background: var(--color-surface);
+            color: var(--color-text);
+            border-radius: var(--radius-base);
+            font-size: var(--font-size-sm);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .filter-btn:hover {
+            border-color: var(--color-patriot-blue);
+        }
+        
+        .filter-btn.active {
+            background: var(--color-patriot-blue);
+            color: white;
+            border-color: var(--color-patriot-blue);
+        }
+        
+        /* Footer */
+        .footer {
+            background: var(--color-slate-900);
+            color: white;
+            padding: var(--space-48) 0 var(--space-24) 0;
+            margin-top: var(--space-64);
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--space-32);
+            margin-bottom: var(--space-32);
+        }
+        
+        .footer-section h3 {
+            font-size: var(--font-size-lg);
+            margin-bottom: var(--space-16);
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: var(--space-8);
+        }
+        
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: white;
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: var(--space-24);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.6);
+        }
+        
+        .disclaimer {
+            background: rgba(230, 129, 97, 0.1);
+            border-left: 4px solid var(--color-orange-500);
+            padding: var(--space-16);
+            margin: var(--space-32) 0;
+            border-radius: var(--radius-base);
+        }
+        
+        .disclaimer-title {
+            font-weight: 700;
+            margin-bottom: var(--space-8);
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: var(--font-size-2xl);
+            }
+            
+            .hero-subtitle {
+                font-size: var(--font-size-lg);
+            }
+            
+            .hero-actions {
+                flex-direction: column;
+            }
+            
+            .btn-large {
+                width: 100%;
+            }
+            
+            .benefits-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .question-nav {
+                flex-direction: column;
+            }
+            
+            .question-nav .btn {
+                width: 100%;
+            }
+            
+            .header-title {
+                font-size: var(--font-size-lg);
+            }
+            
+            .nav-buttons {
+                width: 100%;
+            }
+            
+            .nav-buttons .btn {
+                flex: 1;
+            }
+        }
+        
+        .loading {
+            text-align: center;
+            padding: var(--space-32);
+            color: var(--color-text-secondary);
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: var(--space-64);
+            color: var(--color-text-secondary);
+        }
+        
+        .empty-state-icon {
+            font-size: 48px;
+            margin-bottom: var(--space-16);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="header-title">
+                    <span class="header-icon">🎖️</span>
+                    <span>Veterans Benefits Navigator</span>
+                </div>
+                <nav class="nav-buttons">
+                    <button class="btn btn-outline" onclick="showSection('home')">Home</button>
+                    <button class="btn btn-outline" onclick="showSection('browse')">Browse Benefits</button>
+                    <button class="btn btn-crisis" onclick="showSection('crisis')">Crisis Help</button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-icon">🇺🇸</div>
+                <h1 class="hero-title">Welcome Home, Veterans</h1>
+                <p class="hero-subtitle">Every veteran deserves to know what benefits they've earned through their service</p>
+                <div class="hero-actions">
+                    <button class="btn btn-primary btn-large" onclick="startQuestionnaire()">Find My Benefits</button>
+                    <button class="btn btn-secondary btn-large" onclick="showSection('browse')">Browse All Benefits</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-number">19M+</div>
+                    <div class="stat-label">Veterans Nationwide</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">150+</div>
+                    <div class="stat-label">Available Benefits</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">24/7</div>
+                    <div class="stat-label">Crisis Support</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">100%</div>
+                    <div class="stat-label">Free Assistance</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Questionnaire Section -->
+    <section id="questionnaire" class="section section-hidden">
+        <div class="container">
+            <div class="questionnaire-container">
+                <div class="progress-text" id="progressText">Step 1 of 3</div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill" style="width: 33%"></div>
+                </div>
+                
+                <!-- Question 1: Service Overview -->
+                <div id="question1" class="question-card">
+                    <h2 class="question-title">Tell us about your military service</h2>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Service Era</label>
+                        <select id="serviceEra" class="form-control">
+                            <option value="">Select your service era</option>
+                            <option value="Vietnam Era (1964-1975)">Vietnam Era (1964-1975)</option>
+                            <option value="Cold War (1975-1990)">Cold War (1975-1990)</option>
+                            <option value="Gulf War Era (1990-1995)">Gulf War Era (1990-1995)</option>
+                            <option value="Post-Cold War (1995-2001)">Post-Cold War (1995-2001)</option>
+                            <option value="Global War on Terror (2001-2014)">Global War on Terror (2001-2014)</option>
+                            <option value="Afghanistan/Iraq Operations (2001-2021)">Afghanistan/Iraq Operations (2001-2021)</option>
+                            <option value="Recent Service (2021-Present)">Recent Service (2021-Present)</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Service Branch</label>
+                        <select id="serviceBranch" class="form-control">
+                            <option value="">Select your branch</option>
+                            <option value="Army">Army</option>
+                            <option value="Navy">Navy</option>
+                            <option value="Air Force">Air Force</option>
+                            <option value="Marines">Marines</option>
+                            <option value="Coast Guard">Coast Guard</option>
+                            <option value="Space Force">Space Force</option>
+                            <option value="National Guard">National Guard</option>
+                            <option value="Reserves">Reserves</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Years of Service</label>
+                        <input type="number" id="yearsOfService" class="form-control" placeholder="Enter years" min="0" max="50">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Discharge Status</label>
+                        <select id="dischargeStatus" class="form-control">
+                            <option value="">Select discharge status</option>
+                            <option value="Honorable">Honorable</option>
+                            <option value="General">General (Under Honorable Conditions)</option>
+                            <option value="Other Than Honorable">Other Than Honorable</option>
+                            <option value="Medical">Medical Discharge</option>
+                            <option value="Retirement">Retirement</option>
+                        </select>
+                    </div>
+                    
+                    <div class="question-nav">
+                        <button class="btn btn-secondary" onclick="showSection('home')">Cancel</button>
+                        <button class="btn btn-primary" onclick="nextQuestion(1)">Next →</button>
+                    </div>
+                </div>
+                
+                <!-- Question 2: Current Situation -->
+                <div id="question2" class="question-card" style="display: none;">
+                    <h2 class="question-title">Your current situation</h2>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Employment Status</label>
+                        <select id="employmentStatus" class="form-control">
+                            <option value="">Select your status</option>
+                            <option value="Employed Full-time">Employed Full-time</option>
+                            <option value="Employed Part-time">Employed Part-time</option>
+                            <option value="Unemployed">Unemployed</option>
+                            <option value="Student">Student</option>
+                            <option value="Retired">Retired</option>
+                            <option value="Disabled">Disabled/Unable to Work</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Housing Status</label>
+                        <select id="housingStatus" class="form-control">
+                            <option value="">Select your housing status</option>
+                            <option value="Stable Housing">Stable Housing</option>
+                            <option value="Transitioning">Transitioning/Temporary</option>
+                            <option value="At Risk">At Risk of Homelessness</option>
+                            <option value="Homeless">Currently Homeless</option>
+                            <option value="Seeking Housing">Seeking Housing</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Current Challenges (Select all that apply)</label>
+                        <div class="checkbox-group">
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="challenges" value="Mental Health">
+                                <span>Mental Health (PTSD, Depression, Anxiety)</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="challenges" value="Substance Use">
+                                <span>Substance Use or Addiction</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="challenges" value="Employment">
+                                <span>Employment or Job Training</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="challenges" value="Housing">
+                                <span>Housing or Homelessness</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="challenges" value="Healthcare">
+                                <span>Healthcare Access</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="challenges" value="Benefits">
+                                <span>Understanding or Obtaining Benefits</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="challenges" value="Financial">
+                                <span>Financial Hardship</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="challenges" value="Disability">
+                                <span>Disability or Physical Health</span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="question-nav">
+                        <button class="btn btn-secondary" onclick="prevQuestion(2)">← Back</button>
+                        <button class="btn btn-primary" onclick="nextQuestion(2)">Next →</button>
+                    </div>
+                </div>
+                
+                <!-- Question 3: Specific Needs -->
+                <div id="question3" class="question-card" style="display: none;">
+                    <h2 class="question-title">What's most important to you right now?</h2>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Primary Goal</label>
+                        <select id="primaryGoal" class="form-control">
+                            <option value="">Select your primary goal</option>
+                            <option value="Employment">Get a job</option>
+                            <option value="Housing">Find housing</option>
+                            <option value="Mental Health">Improve mental health</option>
+                            <option value="Education">Get education or training</option>
+                            <option value="Healthcare">Access healthcare</option>
+                            <option value="Benefits">Understand my benefits</option>
+                            <option value="Financial">Get financial help</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Years Since Separation</label>
+                        <input type="number" id="yearsSinceSeparation" class="form-control" placeholder="Enter years" min="0" max="70">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Additional Information (Optional)</label>
+                        <textarea id="additionalInfo" class="form-control" rows="4" placeholder="Tell us anything else that might help us recommend the right benefits for you..."></textarea>
+                    </div>
+                    
+                    <div class="question-nav">
+                        <button class="btn btn-secondary" onclick="prevQuestion(3)">← Back</button>
+                        <button class="btn btn-primary" onclick="showResults()">Get My Results</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Results Section -->
+    <section id="results" class="section section-hidden">
+        <div class="container">
+            <h2 class="section-title">Your Personalized Benefits Recommendations</h2>
+            
+            <div class="disclaimer">
+                <div class="disclaimer-title">⚠️ Important Disclaimer</div>
+                <p>This tool provides informational guidance only and is not official advice. For official benefit determinations, contact the VA at 1-800-827-1000, visit VA.gov, or consult with a Veterans Service Organization (VSO).</p>
+            </div>
+            
+            <div id="resultsContent" class="benefits-grid">
+                <!-- Results will be populated here -->
+            </div>
+            
+            <div style="text-align: center; margin-top: var(--space-48);">
+                <button class="btn btn-secondary" onclick="startQuestionnaire()">Retake Questionnaire</button>
+                <button class="btn btn-primary" onclick="showSection('browse')">Browse All Benefits</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Browse Benefits Section -->
+    <section id="browse" class="section section-hidden">
+        <div class="container">
+            <h2 class="section-title">Browse All Veterans Benefits</h2>
+            
+            <div class="search-filter-section">
+                <div class="search-bar">
+                    <input type="text" id="searchInput" class="form-control search-input" placeholder="Search benefits by keyword...">
+                    <button class="btn btn-primary" onclick="searchBenefits()">Search</button>
+                </div>
+                
+                <div class="filter-buttons">
+                    <button class="filter-btn active" onclick="filterBenefits('all')">All Benefits</button>
+                    <button class="filter-btn" onclick="filterBenefits('Mental Health')">Mental Health</button>
+                    <button class="filter-btn" onclick="filterBenefits('Employment')">Employment</button>
+                    <button class="filter-btn" onclick="filterBenefits('Housing')">Housing</button>
+                    <button class="filter-btn" onclick="filterBenefits('Education')">Education</button>
+                    <button class="filter-btn" onclick="filterBenefits('Healthcare')">Healthcare</button>
+                    <button class="filter-btn" onclick="filterBenefits('Financial')">Financial</button>
+                </div>
+            </div>
+            
+            <div id="browseContent" class="benefits-grid">
+                <!-- Benefits will be populated here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Crisis Resources Section -->
+    <section id="crisis" class="crisis-section section-hidden">
+        <div class="container">
+            <h2 class="section-title" style="color: white;">Emergency Crisis Resources</h2>
+            <p style="text-align: center; font-size: var(--font-size-xl); margin-bottom: var(--space-32); opacity: 0.95;">You're not alone. Help is available now.</p>
+            
+            <div style="max-width: 800px; margin: 0 auto;">
+                <div class="crisis-card">
+                    <h3 class="crisis-title">🆘 Veterans Crisis Line</h3>
+                    <div class="crisis-number">Call: 988, then press 1</div>
+                    <p class="crisis-description">24/7/365 - Free, confidential support for veterans in crisis and their families. Trained responders available immediately.</p>
+                </div>
+                
+                <div class="crisis-card">
+                    <h3 class="crisis-title">💬 Crisis Text Line</h3>
+                    <div class="crisis-number">Text HOME to 741741</div>
+                    <p class="crisis-description">Text-based crisis support available 24/7. Connect with a crisis counselor via text message.</p>
+                </div>
+                
+                <div class="crisis-card">
+                    <h3 class="crisis-title">☎️ National Suicide Prevention Lifeline</h3>
+                    <div class="crisis-number">Call: 988</div>
+                    <p class="crisis-description">24/7/365 - Suicide prevention and mental health crisis support for anyone in distress.</p>
+                </div>
+                
+                <div class="crisis-card">
+                    <h3 class="crisis-title">🚨 Emergency Services</h3>
+                    <div class="crisis-number">Call: 911</div>
+                    <p class="crisis-description">For immediate life-threatening emergencies requiring police, fire, or medical services.</p>
+                </div>
+                
+                <div class="crisis-card">
+                    <h3 class="crisis-title">🏥 Find Your Local VA Medical Center</h3>
+                    <p class="crisis-description">Visit <a href="https://www.va.gov/find-locations" target="_blank" style="color: white; text-decoration: underline;">VA.gov/find-locations</a> to locate the nearest VA facility with emergency mental health services.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>About This Tool</h3>
+                    <p>This Veterans Benefits Navigator is an informational guide to help veterans understand and access earned benefits. Always verify information with official VA sources.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="https://www.va.gov" target="_blank">VA.gov - Official VA Website</a></li>
+                        <li><a href="https://www.benefits.va.gov/benefits/" target="_blank">VA Benefits Portal</a></li>
+                        <li><a href="https://www.va.gov/find-locations" target="_blank">Find VA Locations</a></li>
+                        <li><a href="https://www.va.gov/vso/" target="_blank">Veterans Service Organizations</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Contact VA</h3>
+                    <ul class="footer-links">
+                        <li>Benefits Hotline: 1-800-827-1000</li>
+                        <li>Healthcare: 1-877-222-8387</li>
+                        <li>Crisis Line: 988 (press 1)</li>
+                        <li>Monday-Friday: 8am-9pm ET</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 Veterans Benefits Navigator - Informational Tool Only - Not affiliated with the U.S. Department of Veterans Affairs</p>
+                <p>Thank you for your service 🇺🇸</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Benefits Database
+        const benefitsDatabase = [
+            {
+                name: "Veterans Crisis Line",
+                category: "Mental Health & Crisis Support",
+                description: "24/7 free, confidential support for veterans in crisis",
+                whoQualifies: "All veterans and active duty service members",
+                eligibility: ["No income limits", "No service-connection required", "Available 24/7/365"],
+                keyBenefits: ["Immediate crisis intervention", "Connection to local resources", "Suicide prevention support", "Free and confidential"],
+                howToAccess: "Call 988, then press 1",
+                contactInfo: "Veterans Crisis Line: 988 (press 1)",
+                tags: ["Mental Health", "Crisis", "Emergency"]
+            },
+            {
+                name: "VA Mental Health Treatment",
+                category: "Mental Health & Crisis Support",
+                description: "Comprehensive mental health services including therapy and medication management",
+                whoQualifies: "Veterans enrolled in VA healthcare",
+                eligibility: ["Enrolled in VA healthcare", "Service-connected mental health condition OR low-income eligibility"],
+                keyBenefits: ["Individual and group therapy", "Medication management", "Psychiatric evaluations", "Telehealth options available"],
+                howToAccess: "Enroll in VA healthcare, contact local VA Medical Center",
+                contactInfo: "VA Healthcare: 1-877-222-8387",
+                tags: ["Mental Health", "Healthcare", "PTSD", "Depression", "Anxiety"]
+            },
+            {
+                name: "Veteran Readiness & Employment (VR&E)",
+                category: "Employment & Career Development",
+                description: "Vocational training, job coaching, and employment support",
+                whoQualifies: "Veterans with service-connected disability rating of at least 10%",
+                eligibility: ["Service-connected disability rating of at least 10%", "Discharged with Honorable or General Discharge"],
+                keyBenefits: ["Job training or education", "Resume and interview coaching", "Job placement assistance", "On-the-job training", "Tuition assistance"],
+                howToAccess: "Apply at VA office or VA.gov",
+                contactInfo: "VA Benefits: 1-800-827-1000",
+                tags: ["Employment", "Career", "Job Training", "Education"]
+            },
+            {
+                name: "Post-9/11 GI Bill",
+                category: "Education & Training",
+                description: "Full tuition coverage and living stipend for approved schools",
+                whoQualifies: "Veterans who served on active duty after Sept 10, 2001 for 90+ days",
+                eligibility: ["Served on active duty after Sept 10, 2001 for 90+ days", "Honorable or General Discharge", "Cumulative service meets requirements"],
+                keyBenefits: ["Full tuition at in-state public universities", "Monthly housing allowance", "Books and supplies stipend", "36 months of benefits", "Can transfer to spouse or children"],
+                howToAccess: "Apply at VA.gov or through your school's GI Bill office",
+                contactInfo: "GI Bill Hotline: 1-888-442-4551",
+                tags: ["Education", "Training", "College", "Tuition"]
+            },
+            {
+                name: "HUD-VASH Program",
+                category: "Housing & Homelessness Prevention",
+                description: "Housing vouchers combined with VA support services for homeless veterans",
+                whoQualifies: "Homeless or at imminent risk of homelessness",
+                eligibility: ["Homeless or at imminent risk of homelessness", "Veteran status", "Income below local HUD limits"],
+                keyBenefits: ["Rental assistance voucher", "Case management services", "Clinical services from VA", "Connection to healthcare and employment"],
+                howToAccess: "Contact local VA Medical Center or HUD field office",
+                contactInfo: "VA Homeless Programs: 1-877-424-3838",
+                tags: ["Housing", "Homelessness", "Rent Assistance"]
+            },
+            {
+                name: "Emergency Financial Assistance",
+                category: "Financial Support",
+                description: "Emergency grants for rent, utilities, and basic needs",
+                whoQualifies: "Veteran or service member in financial crisis",
+                eligibility: ["Veteran or service member in financial crisis", "No income limits (need-based)"],
+                keyBenefits: ["Grants (not loans)", "Quick processing (often within days)", "Covers rent, utilities, food, transportation"],
+                howToAccess: "Apply through VSO, VA office, or veteran assistance organizations",
+                contactInfo: "Contact local VSO or call VA at 1-800-827-1000",
+                tags: ["Financial", "Emergency", "Grants"]
+            },
+            {
+                name: "VA Medical Benefits",
+                category: "Healthcare",
+                description: "Complete healthcare including hospital care, outpatient services, prescriptions",
+                whoQualifies: "Veterans enrolled in VA healthcare",
+                eligibility: ["Enrolled in VA healthcare", "Service-connected condition OR low-income status OR other eligibility"],
+                keyBenefits: ["Hospital care", "Outpatient services", "Prescription medications (minimal copay)", "Mental health services", "Rehabilitation services"],
+                howToAccess: "Enroll at VA.gov or local VA Medical Center",
+                contactInfo: "VA Healthcare: 1-877-222-8387",
+                tags: ["Healthcare", "Medical", "Hospital", "Prescriptions"]
+            },
+            {
+                name: "Caregiver Support Program",
+                category: "Family & Caregiver Support",
+                description: "Support for family members caring for eligible veterans",
+                whoQualifies: "Primary caregiver for veteran with significant functional impairment",
+                eligibility: ["Primary caregiver for veteran with significant functional impairment", "Service-connected disability rating 50%+ or severe TBI/PTSD"],
+                keyBenefits: ["Monthly stipend ($2,100-$4,200 depending on care needs)", "Health insurance coverage", "Respite care (30 days/year)", "Counseling and training", "Legal and financial planning"],
+                howToAccess: "Apply at caregiver.va.gov or contact local VA office",
+                contactInfo: "Caregiver Support: 1-855-260-3274",
+                tags: ["Family", "Caregiver", "Support", "Financial"]
+            },
+            {
+                name: "VA Disability Compensation",
+                category: "Financial Support & Disability Benefits",
+                description: "Monthly payment for service-connected disabilities",
+                whoQualifies: "Veterans with service-connected disabilities",
+                eligibility: ["Service-connected disability (established by VA)", "Honorable or General Discharge"],
+                keyBenefits: ["Monthly payment (varies by disability rating 10%-100%)", "Potentially tax-free", "Dependent benefits", "Healthcare benefits"],
+                howToAccess: "File VA Claim online at VA.gov or with VSO",
+                contactInfo: "VA Benefits: 1-800-827-1000",
+                tags: ["Disability", "Financial", "Compensation", "Monthly Payment"]
+            },
+            {
+                name: "Discharge Upgrade Assistance",
+                category: "Legal Services",
+                description: "Help upgrading less-than-honorable discharge status",
+                whoQualifies: "Veterans with Other Than Honorable or worse discharge",
+                eligibility: ["Other Than Honorable or worse discharge", "Seeking upgrade to Honorable or General"],
+                keyBenefits: ["Professional legal representation", "Free pro bono assistance", "Access to benefits after upgrade"],
+                howToAccess: "Contact Veterans Legal Services or VSO",
+                contactInfo: "Veterans Legal Services: Contact local VSO",
+                tags: ["Legal", "Discharge Upgrade", "Benefits Access"]
+            }
+        ];
+
+        // State management
+        let currentQuestion = 1;
+        let questionnaireData = {};
+        let currentFilter = 'all';
+
+        // Navigation functions
+        function showSection(sectionId) {
+            const sections = ['home', 'questionnaire', 'results', 'browse', 'crisis'];
+            sections.forEach(section => {
+                const element = document.getElementById(section);
+                if (element) {
+                    if (section === sectionId) {
+                        element.classList.remove('section-hidden');
+                    } else {
+                        element.classList.add('section-hidden');
+                    }
+                }
+            });
+            
+            // Special handling for browse section
+            if (sectionId === 'browse') {
+                displayAllBenefits();
+            }
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        function startQuestionnaire() {
+            currentQuestion = 1;
+            questionnaireData = {};
+            showQuestion(1);
+            updateProgress(1);
+            showSection('questionnaire');
+        }
+
+        function showQuestion(questionNum) {
+            for (let i = 1; i <= 3; i++) {
+                const question = document.getElementById(`question${i}`);
+                if (question) {
+                    question.style.display = i === questionNum ? 'block' : 'none';
+                }
+            }
+        }
+
+        function updateProgress(step) {
+            const progressFill = document.getElementById('progressFill');
+            const progressText = document.getElementById('progressText');
+            const percentage = (step / 3) * 100;
+            progressFill.style.width = `${percentage}%`;
+            progressText.textContent = `Step ${step} of 3`;
+        }
+
+        function nextQuestion(currentQ) {
+            // Validate current question
+            if (currentQ === 1) {
+                const serviceEra = document.getElementById('serviceEra').value;
+                const serviceBranch = document.getElementById('serviceBranch').value;
+                const yearsOfService = document.getElementById('yearsOfService').value;
+                const dischargeStatus = document.getElementById('dischargeStatus').value;
+                
+                if (!serviceEra || !serviceBranch || !yearsOfService || !dischargeStatus) {
+                    alert('Please complete all required fields before continuing.');
+                    return;
+                }
+                
+                questionnaireData.serviceEra = serviceEra;
+                questionnaireData.serviceBranch = serviceBranch;
+                questionnaireData.yearsOfService = yearsOfService;
+                questionnaireData.dischargeStatus = dischargeStatus;
+            } else if (currentQ === 2) {
+                const employmentStatus = document.getElementById('employmentStatus').value;
+                const housingStatus = document.getElementById('housingStatus').value;
+                const challenges = Array.from(document.querySelectorAll('input[name="challenges"]:checked')).map(cb => cb.value);
+                
+                if (!employmentStatus || !housingStatus) {
+                    alert('Please complete all required fields before continuing.');
+                    return;
+                }
+                
+                questionnaireData.employmentStatus = employmentStatus;
+                questionnaireData.housingStatus = housingStatus;
+                questionnaireData.challenges = challenges;
+            }
+            
+            currentQuestion = currentQ + 1;
+            showQuestion(currentQuestion);
+            updateProgress(currentQuestion);
+        }
+
+        function prevQuestion(currentQ) {
+            currentQuestion = currentQ - 1;
+            showQuestion(currentQuestion);
+            updateProgress(currentQuestion);
+        }
+
+        function showResults() {
+            // Collect final data
+            questionnaireData.primaryGoal = document.getElementById('primaryGoal').value;
+            questionnaireData.yearsSinceSeparation = document.getElementById('yearsSinceSeparation').value;
+            questionnaireData.additionalInfo = document.getElementById('additionalInfo').value;
+            
+            if (!questionnaireData.primaryGoal) {
+                alert('Please select your primary goal before continuing.');
+                return;
+            }
+            
+            // Calculate recommendations
+            const recommendations = calculateRecommendations(questionnaireData);
+            
+            // Display results
+            displayResults(recommendations);
+            showSection('results');
+        }
+
+        function calculateRecommendations(data) {
+            const scored = benefitsDatabase.map(benefit => {
+                let score = 0;
+                let reasons = [];
+                
+                // Crisis resources always recommended for mental health challenges
+                if (benefit.category.includes('Crisis') && data.challenges && data.challenges.includes('Mental Health')) {
+                    score += 100;
+                    reasons.push('Critical resource for mental health support');
+                }
+                
+                // Match primary goal
+                if (data.primaryGoal) {
+                    if (benefit.category.toLowerCase().includes(data.primaryGoal.toLowerCase()) ||
+                        benefit.tags.some(tag => tag.toLowerCase().includes(data.primaryGoal.toLowerCase()))) {
+                        score += 50;
+                        reasons.push('Matches your primary goal');
+                    }
+                }
+                
+                // Match challenges
+                if (data.challenges && data.challenges.length > 0) {
+                    data.challenges.forEach(challenge => {
+                        if (benefit.category.toLowerCase().includes(challenge.toLowerCase()) ||
+                            benefit.tags.some(tag => tag.toLowerCase().includes(challenge.toLowerCase()))) {
+                            score += 30;
+                            reasons.push(`Addresses ${challenge} challenge`);
+                        }
+                    });
+                }
+                
+                // Housing status
+                if (data.housingStatus && (data.housingStatus.includes('Homeless') || data.housingStatus.includes('At Risk'))) {
+                    if (benefit.tags.includes('Housing') || benefit.tags.includes('Homelessness')) {
+                        score += 40;
+                        reasons.push('Critical for housing stability');
+                    }
+                }
+                
+                // Employment status
+                if (data.employmentStatus === 'Unemployed' || data.employmentStatus === 'Student') {
+                    if (benefit.tags.includes('Employment') || benefit.tags.includes('Education')) {
+                        score += 35;
+                        reasons.push('Supports employment and career goals');
+                    }
+                }
+                
+                // Discharge status considerations
+                if (data.dischargeStatus === 'Other Than Honorable') {
+                    if (benefit.name.includes('Discharge Upgrade')) {
+                        score += 60;
+                        reasons.push('Essential for accessing other benefits');
+                    }
+                }
+                
+                // Post-9/11 GI Bill eligibility
+                if (data.serviceEra && data.serviceEra.includes('2001')) {
+                    if (benefit.name.includes('Post-9/11 GI Bill')) {
+                        score += 40;
+                        reasons.push('Eligible based on service era');
+                    }
+                }
+                
+                return {
+                    ...benefit,
+                    relevanceScore: score,
+                    relevanceReasons: reasons
+                };
+            });
+            
+            // Sort by score and return top recommendations
+            return scored.sort((a, b) => b.relevanceScore - a.relevanceScore).slice(0, 8);
+        }
+
+        function displayResults(recommendations) {
+            const container = document.getElementById('resultsContent');
+            
+            if (recommendations.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-state-icon">📋</div>
+                        <h3>No specific recommendations found</h3>
+                        <p>Please browse all available benefits or contact a Veterans Service Organization for personalized assistance.</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            container.innerHTML = recommendations.map(benefit => createBenefitCard(benefit, true)).join('');
+        }
+
+        function createBenefitCard(benefit, showRelevance = false) {
+            const relevanceBadge = showRelevance && benefit.relevanceScore > 0 ? 
+                `<div class="relevance-badge">Recommended for You</div>` : '';
+            
+            const relevanceReasons = showRelevance && benefit.relevanceReasons && benefit.relevanceReasons.length > 0 ?
+                `<div class="benefit-section">
+                    <div class="benefit-section-title">Why this is recommended:</div>
+                    <ul class="benefit-list">
+                        ${benefit.relevanceReasons.map(reason => `<li>${reason}</li>`).join('')}
+                    </ul>
+                </div>` : '';
+            
+            return `
+                <div class="benefit-card">
+                    <div class="benefit-header">
+                        ${relevanceBadge}
+                        <div class="benefit-category">${benefit.category}</div>
+                        <h3 class="benefit-name">${benefit.name}</h3>
+                        <p class="benefit-description">${benefit.description}</p>
+                    </div>
+                    
+                    <div class="benefit-details">
+                        ${relevanceReasons}
+                        
+                        <div class="benefit-section">
+                            <div class="benefit-section-title">Who Qualifies:</div>
+                            <p>${benefit.whoQualifies}</p>
+                        </div>
+                        
+                        <div class="benefit-section">
+                            <div class="benefit-section-title">Key Benefits:</div>
+                            <ul class="benefit-list">
+                                ${benefit.keyBenefits.map(item => `<li>${item}</li>`).join('')}
+                            </ul>
+                        </div>
+                        
+                        <div class="benefit-section">
+                            <div class="benefit-section-title">Eligibility Requirements:</div>
+                            <ul class="benefit-list">
+                                ${benefit.eligibility.map(item => `<li>${item}</li>`).join('')}
+                            </ul>
+                        </div>
+                        
+                        <div class="benefit-section">
+                            <div class="benefit-section-title">How to Access:</div>
+                            <p>${benefit.howToAccess}</p>
+                        </div>
+                        
+                        <div class="benefit-section">
+                            <div class="benefit-section-title">Contact Information:</div>
+                            <p>${benefit.contactInfo}</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function displayAllBenefits() {
+            const container = document.getElementById('browseContent');
+            const filteredBenefits = currentFilter === 'all' 
+                ? benefitsDatabase 
+                : benefitsDatabase.filter(b => b.category.includes(currentFilter) || b.tags.includes(currentFilter));
+            
+            container.innerHTML = filteredBenefits.map(benefit => createBenefitCard(benefit)).join('');
+        }
+
+        function filterBenefits(category) {
+            currentFilter = category;
+            
+            // Update active button
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            displayAllBenefits();
+        }
+
+        function searchBenefits() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const container = document.getElementById('browseContent');
+            
+            if (!searchTerm) {
+                displayAllBenefits();
+                return;
+            }
+            
+            const results = benefitsDatabase.filter(benefit => 
+                benefit.name.toLowerCase().includes(searchTerm) ||
+                benefit.description.toLowerCase().includes(searchTerm) ||
+                benefit.category.toLowerCase().includes(searchTerm) ||
+                benefit.tags.some(tag => tag.toLowerCase().includes(searchTerm))
+            );
+            
+            if (results.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-state-icon">🔍</div>
+                        <h3>No benefits found</h3>
+                        <p>Try a different search term or browse all benefits.</p>
+                    </div>
+                `;
+            } else {
+                container.innerHTML = results.map(benefit => createBenefitCard(benefit)).join('');
+            }
+        }
+
+        // Allow Enter key for search
+        document.addEventListener('DOMContentLoaded', function() {
+            const searchInput = document.getElementById('searchInput');
+            if (searchInput) {
+                searchInput.addEventListener('keypress', function(e) {
+                    if (e.key === 'Enter') {
+                        searchBenefits();
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>
